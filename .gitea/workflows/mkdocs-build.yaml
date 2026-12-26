@@ -59,6 +59,47 @@ jobs:
           echo '******************************************************';
 
 
+
+      - name: MkDocs Docker CI
+        shell: bash
+        env:
+          IS_BUILD: 1
+        run: |
+          git submodule update --init;
+
+          docker run -t --rm \
+            -e IS_BUILD=1 \
+            -e MKDOCS_SRC_DIRECTORY=pages \
+            -e token=${{ secrets.ACTIONS_TOKEN_RO }} \
+            --mount type=volume,source=${JOB_CONTAINER_NAME},target=${GITHUB_WORKSPACE} \
+            --entrypoint "" \
+            --workdir ${GITHUB_WORKSPACE}/nofusscomputing/website \
+            harbor.earth.nww/docker/nofusscomputing/mkdocs-ci:0.5.1 \
+              git -c http.version=HTTP/1.1 \
+                ls-remote https://github.com/nofusscomputing/ansible_collection_centurion.git
+
+
+      - name: MkDocs Docker CI
+        shell: bash
+        env:
+          IS_BUILD: 1
+        run: |
+          git submodule update --init;
+
+          docker run -t --rm \
+            -e IS_BUILD=1 \
+            -e MKDOCS_SRC_DIRECTORY=pages \
+            -e token=${{ secrets.ACTIONS_TOKEN_RO }} \
+            --mount type=volume,source=${JOB_CONTAINER_NAME},target=${GITHUB_WORKSPACE} \
+            --entrypoint "" \
+            --workdir ${GITHUB_WORKSPACE}/nofusscomputing/website \
+            harbor.earth.nww/docker/nofusscomputing/mkdocs-ci:0.5.1 \
+              git ls-remote https://github.com/nofusscomputing/ansible_collection_centurion.git
+
+
+
+
+
       - name: MkDocs Docker CI
         shell: bash
         env:
@@ -73,7 +114,7 @@ jobs:
             -e template_repo='http://${token}@gitea-http.git.svc:3000/infrastructure/website-template.git' \
             --mount type=volume,source=${JOB_CONTAINER_NAME},target=${GITHUB_WORKSPACE} \
             --workdir ${GITHUB_WORKSPACE}/nofusscomputing/website \
-            harbor.earth.nww/docker/nofusscomputing/mkdocs-ci:0.5.1 \
+            harbor.earth.nww/docker/nofusscomputing/mkdocs-ci:0.5.1
 
 
       - name: trace
