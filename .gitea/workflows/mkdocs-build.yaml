@@ -32,12 +32,39 @@ jobs:
           fetch-tags: true
 
 
+      - name: trace
+        if: success() || failure()
+        shell: bash
+        env:
+          IS_BUILD: 1
+        run: |
+          echo ${PWD};
+
+          echo '******************************************************';
+
+          echo ${GITHUB_WORKSPACE};
+
+          echo '******************************************************';
+
+          ls -la || true;
+
+          echo '******************************************************';
+
+          ls -la docs_template || true;
+
+          echo '******************************************************';
+
+          ls -la gitlab-ci || true;
+
+          echo '******************************************************';
+
+
       - name: MkDocs Docker CI
         shell: bash
         env:
           IS_BUILD: 1
         run: |
-          git submodule update --init
+          git submodule update --init;
 
           docker run -t --rm \
             -e IS_BUILD=1 \
@@ -47,6 +74,33 @@ jobs:
             --mount type=volume,source=${JOB_CONTAINER_NAME},target=${GITHUB_WORKSPACE} \
             --workdir ${GITHUB_WORKSPACE} \
             harbor.earth.nww/docker/nofusscomputing/mkdocs-ci:0.5.1 \
+
+
+      - name: trace
+        if: success() || failure()
+        shell: bash
+        env:
+          IS_BUILD: 1
+        run: |
+          echo ${PWD};
+
+          echo '******************************************************';
+
+          echo ${GITHUB_WORKSPACE};
+
+          echo '******************************************************';
+
+          ls -la || true;
+
+          echo '******************************************************';
+
+          ls -la docs_template || true;
+
+          echo '******************************************************';
+
+          ls -la gitlab-ci || true;
+
+          echo '******************************************************';
 
 
       - name: Upload Artifacts
@@ -71,6 +125,37 @@ jobs:
         with:
           name: artifacts
           # path: artifacts/
+
+
+      - name: trace
+        if: success() || failure()
+        shell: bash
+        env:
+          IS_BUILD: 1
+        run: |
+          echo ${PWD};
+
+          echo '******************************************************';
+
+          echo ${GITHUB_WORKSPACE};
+
+          echo '******************************************************';
+
+          ls -la /workspace;
+
+          echo '******************************************************';
+
+          ls -la || true;
+
+          echo '******************************************************';
+
+          ls -la docs_template || true;
+
+          echo '******************************************************';
+
+          ls -la gitlab-ci || true;
+
+          echo '******************************************************';
 
 
       - name: Copy files to Webserver
